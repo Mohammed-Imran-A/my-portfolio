@@ -450,14 +450,14 @@ section{position:relative;z-index:1;}
 /* Portrait frame — 4:5 ratio matching Akshay's layout */
 .about-photo-ring{position:relative;width:100%;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--surface);}
 @keyframes rotateGlow{from{filter:none;}to{filter:none;}}
-.about-photo-inner{width:100%;height:100%;overflow:hidden;background:#0a061e;border-radius:18px;}
-.about-photo-inner img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+.about-photo-inner{width:100%;height:100%;overflow:hidden;background:#0a061e;border-radius:0;}
+.about-photo-inner img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block;}
 
 /* Subtle gradient overlay at bottom so badge reads clearly */
 .about-photo-ring::after{
   content:'';position:absolute;inset:0;
   background:linear-gradient(to top,rgba(10,6,30,0.55) 0%,transparent 45%);
-  pointer-events:none;border-radius:40px;
+  pointer-events:none;border-radius:0;
 }
 
 /* Floating badge — bottom-right, ON TOP of overlay */
@@ -682,6 +682,7 @@ section{position:relative;z-index:1;}
   background:radial-gradient(ellipse 80% 60% at 50% 100%, rgba(99,102,241,0.12) 0%, transparent 70%);
 }
 .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.contact-inner > div:last-child{position:sticky;top:50%;transform:translateY(-50%);}
 .contact-tag{font-family:"JetBrains Mono",monospace;font-size:0.72rem;color:var(--cyan);letter-spacing:0.1em;margin-bottom:16px;}
 .contact-heading{
   font-family:"Syne",sans-serif;font-size:clamp(4rem,8vw,9rem);
@@ -705,21 +706,26 @@ section{position:relative;z-index:1;}
 .ci-val a:hover{color:var(--cyan);}
 
 /* Avatar with ripples */
-.contact-avatar-wrap{display:flex;align-items:center;justify-content:center;position:relative;}
-.contact-ripple{
-  position:absolute;width:160px;height:160px;border-radius:50%;
-  border:1px solid rgba(99,102,241,0.4);
-  animation:ripple 2.5s ease-out infinite;
+.contact-avatar-wrap{
+  display:flex;align-items:center;justify-content:center;position:relative;
+  /* Fixed to right edge of viewport, vertically centered in contact section */
 }
-.contact-ripple:nth-child(2){animation-delay:0.8s;border-color:rgba(236,72,153,0.3);}
-.contact-ripple:nth-child(3){animation-delay:1.6s;border-color:rgba(34,211,238,0.2);}
+.contact-ripple{
+  position:absolute;width:220px;height:220px;border-radius:50%;
+  border:2px solid rgba(236,72,153,0.7);
+  animation:ripple 2.5s ease-out infinite;
+  box-shadow:0 0 18px rgba(236,72,153,0.35),inset 0 0 18px rgba(236,72,153,0.1);
+}
+.contact-ripple:nth-child(2){animation-delay:0.8s;border-color:rgba(255,30,100,0.6);box-shadow:0 0 22px rgba(255,30,100,0.4),inset 0 0 14px rgba(255,30,100,0.1);}
+.contact-ripple:nth-child(3){animation-delay:1.6s;border-color:rgba(236,72,153,0.4);box-shadow:0 0 28px rgba(236,72,153,0.25);}
 @keyframes ripple{0%{transform:scale(1);opacity:1;}100%{transform:scale(2.8);opacity:0;}}
 .contact-avatar{
-  width:120px;height:120px;border-radius:50%;
+  width:200px;height:200px;border-radius:50%;
   background:var(--g1);display:flex;align-items:center;justify-content:center;
   font-family:"Syne",sans-serif;font-size:2.4rem;font-weight:900;color:#fff;
-  box-shadow:0 0 60px rgba(99,102,241,0.4);
+  box-shadow:0 0 40px rgba(236,72,153,0.55),0 0 80px rgba(236,72,153,0.2),0 0 0 3px rgba(236,72,153,0.4);
   position:relative;z-index:1;overflow:hidden;
+  border:3px solid rgba(236,72,153,0.6);
 }
 .contact-avatar img{width:100%;height:100%;object-fit:cover;object-position:top;}
 
